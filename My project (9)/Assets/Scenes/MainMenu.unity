@@ -337,6 +337,7 @@ GameObject:
   - component: {fileID: 279154705}
   - component: {fileID: 279154704}
   - component: {fileID: 279154703}
+  - component: {fileID: 279154706}
   m_Layer: 5
   m_Name: CloseButton
   m_TagString: Untagged
@@ -407,10 +408,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1808170693}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+      - m_Target: {fileID: 1275954996}
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+        m_MethodName: CloseSettings
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -519,6 +520,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 279154701}
   m_CullTransparentMesh: 1
+--- !u!114 &279154706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 279154701}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 678198b7b4534fa42a9caf58e49a465a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonPunch
+  punchScale: 0.15
+  duration: 0.25
 --- !u!1 &349563977
 GameObject:
   m_ObjectHideFlags: 0
@@ -668,6 +683,7 @@ GameObject:
   - component: {fileID: 559768125}
   - component: {fileID: 559768124}
   - component: {fileID: 559768126}
+  - component: {fileID: 559768127}
   m_Layer: 5
   m_Name: PlayButton
   m_TagString: Untagged
@@ -850,6 +866,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &559768127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 559768122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 678198b7b4534fa42a9caf58e49a465a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonPunch
+  punchScale: 0.15
+  duration: 0.25
 --- !u!1 &696851129
 GameObject:
   m_ObjectHideFlags: 0
@@ -937,6 +967,7 @@ GameObject:
   - component: {fileID: 762494053}
   - component: {fileID: 762494052}
   - component: {fileID: 762494051}
+  - component: {fileID: 762494054}
   m_Layer: 5
   m_Name: SettingsButton
   m_TagString: Untagged
@@ -1007,10 +1038,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1808170693}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+      - m_Target: {fileID: 1275954996}
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+        m_MethodName: OpenSettings
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1119,6 +1150,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 762494049}
   m_CullTransparentMesh: 1
+--- !u!114 &762494054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 762494049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 678198b7b4534fa42a9caf58e49a465a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonPunch
+  punchScale: 0.15
+  duration: 0.25
 --- !u!1 &1275954994
 GameObject:
   m_ObjectHideFlags: 0
@@ -1163,6 +1208,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f70573d8e69187d47a34465eb4c575d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
+  settingsPanel: {fileID: 1808170693}
+  actionDelay: 0.2
 --- !u!1 &1319356900
 GameObject:
   m_ObjectHideFlags: 0
@@ -1175,6 +1222,7 @@ GameObject:
   - component: {fileID: 1319356903}
   - component: {fileID: 1319356902}
   - component: {fileID: 1319356904}
+  - component: {fileID: 1319356905}
   m_Layer: 5
   m_Name: QuitButton
   m_TagString: Untagged
@@ -1357,6 +1405,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1319356905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1319356900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 678198b7b4534fa42a9caf58e49a465a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonPunch
+  punchScale: 0.15
+  duration: 0.25
 --- !u!1 &1808170693
 GameObject:
   m_ObjectHideFlags: 0
@@ -1553,6 +1615,7 @@ GameObject:
   - component: {fileID: 2041905283}
   - component: {fileID: 2041905285}
   - component: {fileID: 2041905284}
+  - component: {fileID: 2041905286}
   m_Layer: 5
   m_Name: GameTitle
   m_TagString: Untagged
@@ -1679,6 +1742,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2041905282}
   m_CullTransparentMesh: 1
+--- !u!114 &2041905286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041905282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abbb307868d909f408147b984cc78a63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TitleBreathe
+  scaleMultiplier: 1.06
+  duration: 1.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
