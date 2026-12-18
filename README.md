@@ -68,7 +68,7 @@ Figma board: [Paste your Figma link here]
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | Main Menu buttons | Punch scale | Click | `DOPunchScale` | Done |
 | 2 | Game Title | Slow breathing loop | Scene start (loop) | `DOScale` + `Yoyo` | Done |
-| 3 | Splash loading bar | Smooth fill, then punch | Scene start | `DOFillAmount`, `DOPunchScale` | Planned |
+| 3 | Splash loading bar | Smooth fill, then punch | Scene start | `DOFillAmount`, `DOPunchScale` | Done |
 | 4 | Item / Score text | Pop scale | Item collected | `DOPunchScale` | Planned |
 | 5 | Game Over / Win panel | Scale in + fade | Game ends | `DOScale`, `DOFade` | Planned |
 
