@@ -11,7 +11,7 @@ public class MainMenuManager : MonoBehaviour
     {
         DOVirtual.DelayedCall(actionDelay, () =>
         {
-            SceneManager.LoadScene("SampleScene");
+            SceneManager.LoadScene("Game");
         });
     }
 
