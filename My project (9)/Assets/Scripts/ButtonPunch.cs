@@ -12,12 +12,18 @@ public class ButtonPunch : MonoBehaviour
     private void Awake()
     {
         button = GetComponent<Button>();
-        button.onClick.AddListener(PlayPunch);
+        if (button != null)
+            button.onClick.AddListener(PlayPunch);
     }
 
     private void PlayPunch()
     {
         transform.DOKill(true);
-        transform.DOPunchScale(Vector3.one * punchScale, duration, 6, 0.5f);
+        transform.DOPunchScale(Vector3.one * punchScale, duration, 6, 0.5f).SetUpdate(true);
+    }
+
+    private void OnDestroy()
+    {
+        transform.DOKill();
     }
 }

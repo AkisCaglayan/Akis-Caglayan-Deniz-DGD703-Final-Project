@@ -4,8 +4,8 @@ using TMPro;
 using DG.Tweening;
 
 /// <summary>
-/// Manages all Game scene UI hooks (HUD texts/hearts, Pause, Win, and Game Over panels)
-/// with unscaled DOTween animations so panels animate smoothly even when Time.timeScale == 0.
+/// Manages all Game scene UI hooks (HUD texts/hearts, Pause, Settings, Win, and Game Over panels)
+/// with unscaled DOTween animations so panels and HUD juice animate smoothly even when Time.timeScale == 0.
 /// All UI references are optional and null-safe.
 /// </summary>
 public class GameplayUIController : MonoBehaviour
@@ -21,6 +21,7 @@ public class GameplayUIController : MonoBehaviour
 
     [Header("Overlay Panels")]
     [SerializeField] private GameObject pausePanel;
+    [SerializeField] private SettingsPanelController settingsPanelController;
     [SerializeField] private GameObject winPanel;
     [SerializeField] private GameObject gameOverPanel;
 
@@ -30,6 +31,7 @@ public class GameplayUIController : MonoBehaviour
 
     [Header("Optional Panel Buttons (Auto-wired if OnClick is empty in Inspector)")]
     [SerializeField] private Button pauseResumeButton;
+    [SerializeField] private Button pauseSettingsButton;
     [SerializeField] private Button pauseRestartButton;
     [SerializeField] private Button pauseMainMenuButton;
     [SerializeField] private Button winRestartButton;
@@ -37,15 +39,23 @@ public class GameplayUIController : MonoBehaviour
     [SerializeField] private Button gameOverRestartButton;
     [SerializeField] private Button gameOverMainMenuButton;
 
-    [Header("Visual Polish (Playful UI)")]
+    [Header("Visual Polish (Playful UI DOTween Juice)")]
     [SerializeField] private float panelAnimDuration = 0.28f;
     [SerializeField] private Color normalTimerColor = Color.white;
     [SerializeField] private Color urgentTimerColor = new Color(1f, 0.35f, 0.35f, 1f);
+    [SerializeField] private Color scoreGainFlashColor = new Color(0.28f, 1f, 0.55f, 1f);
+    [SerializeField] private Color lifeLossFlashColor = new Color(1f, 0.12f, 0.12f, 1f);
     [SerializeField] private Color activeHeartColor = Color.white;
     [SerializeField] private Color lostHeartColor = new Color(0.25f, 0.25f, 0.25f, 0.35f);
 
     private GameManager gameManager;
     private bool buttonsWired;
+
+    // Cached initial visual states so rapid DOTween animations never drift
+    private Color scoreBaseColor = new Color(1f, 0.94f, 0.55f, 1f);
+    private Color livesBaseColor = new Color(1f, 0.45f, 0.45f, 1f);
+    private Vector2 livesBaseAnchoredPos;
+    private bool baseStatesCached;
 
     // -------------------------------------------------------------------------
     // Initialization
@@ -64,16 +74,36 @@ public class GameplayUIController : MonoBehaviour
     {
         gameManager = manager;
 
+        CacheBaseStatesOnce();
         WireButtonsOnce();
 
         // Hide all overlay panels at game start (lets you keep them visible while designing in Editor)
         HidePanelImmediate(pausePanel);
+        if (settingsPanelController != null)
+            settingsPanelController.CloseImmediate();
         HidePanelImmediate(winPanel);
         HidePanelImmediate(gameOverPanel);
 
         UpdateScore(initialScore, targetScore, animate: false);
         UpdateLives(initialLives, maxLives, animate: false);
         UpdateTimer(initialTime);
+    }
+
+    private void CacheBaseStatesOnce()
+    {
+        if (baseStatesCached)
+            return;
+
+        baseStatesCached = true;
+
+        if (scoreText != null)
+            scoreBaseColor = scoreText.color;
+
+        if (livesText != null)
+        {
+            livesBaseColor = livesText.color;
+            livesBaseAnchoredPos = livesText.rectTransform.anchoredPosition;
+        }
     }
 
     private void WireButtonsOnce()
@@ -86,6 +116,7 @@ public class GameplayUIController : MonoBehaviour
         // Only auto-bind if the Inspector OnClick() list is empty, preventing double-invocation bugs!
         BindIfEmpty(pauseButton, gameManager.TogglePause);
         BindIfEmpty(pauseResumeButton, gameManager.ResumeGame);
+        BindIfEmpty(pauseSettingsButton, OpenSettings);
         BindIfEmpty(pauseRestartButton, gameManager.RestartGame);
         BindIfEmpty(pauseMainMenuButton, gameManager.ReturnToMainMenu);
         BindIfEmpty(winRestartButton, gameManager.RestartGame);
@@ -101,7 +132,7 @@ public class GameplayUIController : MonoBehaviour
     }
 
     // -------------------------------------------------------------------------
-    // HUD Updates
+    // HUD Updates with DOTween Value-Change Juice
     // -------------------------------------------------------------------------
 
     public void UpdateScore(int score, int targetScore, bool animate = true)
@@ -113,8 +144,16 @@ public class GameplayUIController : MonoBehaviour
 
         if (animate)
         {
+            // Punch scale + crisp green flash back to base color
             scoreText.rectTransform.DOKill(true);
-            scoreText.rectTransform.DOPunchScale(Vector3.one * 0.18f, 0.22f, 6, 0.5f).SetUpdate(true);
+            scoreText.rectTransform.localScale = Vector3.one;
+            scoreText.rectTransform
+                .DOPunchScale(Vector3.one * 0.24f, 0.28f, 6, 0.55f)
+                .SetUpdate(true);
+
+            scoreText.DOKill();
+            scoreText.color = scoreGainFlashColor;
+            scoreText.DOColor(scoreBaseColor, 0.35f).SetUpdate(true);
         }
     }
 
@@ -133,10 +172,25 @@ public class GameplayUIController : MonoBehaviour
         if (livesText != null)
         {
             livesText.text = $"Lives: {currentLives}";
+
             if (animate)
             {
-                livesText.rectTransform.DOKill(true);
-                livesText.rectTransform.DOPunchScale(Vector3.one * 0.2f, 0.25f, 8, 0.6f).SetUpdate(true);
+                // Reset to cached position before shaking so rapid hits never cause drift
+                livesText.rectTransform.DOKill();
+                livesText.rectTransform.anchoredPosition = livesBaseAnchoredPos;
+                livesText.rectTransform
+                    .DOShakeAnchorPos(0.32f, strength: new Vector2(18f, 10f), vibrato: 22, randomness: 90f, snapping: false, fadeOut: true)
+                    .SetUpdate(true)
+                    .OnComplete(() =>
+                    {
+                        if (livesText != null)
+                            livesText.rectTransform.anchoredPosition = livesBaseAnchoredPos;
+                    });
+
+                // Bright red damage flash back to base color
+                livesText.DOKill();
+                livesText.color = lifeLossFlashColor;
+                livesText.DOColor(livesBaseColor, 0.40f).SetUpdate(true);
             }
         }
 
@@ -174,6 +228,9 @@ public class GameplayUIController : MonoBehaviour
 
     public void ShowPausePanel(bool show)
     {
+        if (!show && settingsPanelController != null)
+            settingsPanelController.CloseImmediate();
+
         if (pausePanel == null)
             return;
 
@@ -183,8 +240,23 @@ public class GameplayUIController : MonoBehaviour
             ClosePanelAnimated(pausePanel);
     }
 
+    public void OpenSettings()
+    {
+        if (settingsPanelController != null)
+            settingsPanelController.OpenPanel();
+    }
+
+    public void CloseSettings()
+    {
+        if (settingsPanelController != null)
+            settingsPanelController.ClosePanel();
+    }
+
     public void ShowWinPanel(int finalScore)
     {
+        if (settingsPanelController != null)
+            settingsPanelController.CloseImmediate();
+
         HidePanelImmediate(pausePanel);
         HidePanelImmediate(gameOverPanel);
 
@@ -197,6 +269,9 @@ public class GameplayUIController : MonoBehaviour
 
     public void ShowGameOverPanel(int finalScore)
     {
+        if (settingsPanelController != null)
+            settingsPanelController.CloseImmediate();
+
         HidePanelImmediate(pausePanel);
         HidePanelImmediate(winPanel);
 
@@ -220,7 +295,7 @@ public class GameplayUIController : MonoBehaviour
             rect.localScale = Vector3.one * 0.85f;
             rect.DOScale(1f, panelAnimDuration)
                 .SetEase(Ease.OutBack)
-                .SetUpdate(true); // Runs even when Time.timeScale == 0
+                .SetUpdate(true);
         }
 
         if (cg != null)
@@ -257,7 +332,6 @@ public class GameplayUIController : MonoBehaviour
         }
         else
         {
-            // Without CanvasGroup, hide cleanly immediately
             if (rect != null) rect.DOKill();
             panel.SetActive(false);
         }
