@@ -73,9 +73,15 @@ Figma board: [Paste your Figma link here]
 | 5 | Game Over / Win panel | Scale in + fade | Game ends | `DOScale`, `DOFade` | Planned |
 
 ## 9. Playtest
+- **Tester:** Classmate
+- **What confused them:** The Settings panel controls (especially the Music toggle and Quality dropdown text) were a bit small to read at first glance, and in the Main Menu, the buttons lacked strong visual contrast against the background.
+- **What they liked:** They really enjoyed the playful "SuperMarket Hates You!" theme, the bouncy DOTween button punch effects, and the smooth opening/closing animations of the panels.
+- **What I changed after the test:** I enlarged the Settings panel labels and controls for better readability, updated the Splash and Main Menu backgrounds to match the cohesive dark-blue game palette, and styled the Main Menu buttons with vibrant card backgrounds and adjusted their spacing.
 
 ## 10. AI Use
-- AI used just for translate
+- **Gameplay & Coding:** AI tools were used to assist with writing C# scripts and setting up the simple background mini-game mechanics so that the UI could be tested with real gameplay values.
+- **UI/UX Design:** AI assistance in UI/UX was very minimal; the Figma board (moodboard, style guide, screen flow, wireframes), visual direction, button layouts, and overall user experience decisions were designed and adjusted manually.
+- **Documentation:** AI was also used for English translation and proofreading of the README.
   
 ## 11. Credits & Licences
 - **DOTween (HOTween v2)** by Demigiant – [Unity Asset Store](https://assetstore.unity.com/) (Standard Unity Asset Store EULA / Free)
