@@ -2,9 +2,9 @@
 
 > A chaotic, fast-paced mobile survival game where you must grab your shopping list and escape a hostile supermarket before the store itself stops you.
 
-Name: Akış Çağlayan Deniz · Student No: [ ] · GitHub: AkisCaglayan  
+Name: Akış Çağlayan Deniz · Student No: [240404044] · GitHub: AkisCaglayan  
 Unity version: 6000.4.1f1  
-Figma board: [Paste your Figma link here]  
+Figma board: [https://www.figma.com/design/ssPhQta1L2Agf21G1NbKHZ/SuperMarket-Hates-You?node-id=0-1&t=1DgH8yALaGUP8EzN-1]  
 
 ---
 
